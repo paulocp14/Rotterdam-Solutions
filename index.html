@@ -76,7 +76,7 @@ function jq({navigate:f}){return u("div",{className:"bg-white",children:p("div",
 .rs-chat-panel{position:fixed;right:20px;bottom:160px;z-index:9999;width:380px;max-width:calc(100vw - 40px);height:560px;max-height:calc(100vh - 180px);background:#fff;border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden;font-family:Inter,Arial,Helvetica,sans-serif}
 .rs-chat-panel.rs-open{display:flex}
 .rs-chat-head{background:#0F1A25;color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center}
-.rs-chat-head .rs-logo{width:38px;height:38px;border-radius:50%;background:#fff;color:#0F1A25;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.rs-chat-head .rs-logo{width:38px;height:38px;border-radius:50%;background:#fff;color:#0F1A25;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none;overflow:hidden;padding:0}
 .rs-chat-head h3{margin:0;font-size:15px;line-height:1.2}
 .rs-chat-head p{margin:2px 0 0;font-size:12px;color:#c9d8e6}
 .rs-chat-head button{margin-left:auto;background:transparent;border:0;color:#fff;font-size:20px;cursor:pointer;padding:0 4px}
@@ -93,14 +93,23 @@ function jq({navigate:f}){return u("div",{className:"bg-white",children:p("div",
 .rs-chat-input button{background:#0F1A25;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}
 .rs-chat-foot{padding:8px 14px;font-size:11.5px;color:#5b6b7a;border-top:1px solid #dbe4ec;text-align:center}
 @media (max-width:480px){.rs-chat-panel{right:12px;bottom:150px}.rs-chat-btn{right:12px;bottom:84px}}
+.rs-bubble{position:fixed;right:20px;bottom:160px;z-index:9997;width:300px;max-width:calc(100vw - 40px);background:#fff;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.28);display:none;align-items:center;gap:10px;padding:12px;font-family:Inter,Arial,Helvetica,sans-serif;animation:rs-pop .35s ease}
+.rs-bubble.rs-show{display:flex}
+@keyframes rs-pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.rs-bubble img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+.rs-bubble p{margin:0 0 6px;font-size:13.5px;line-height:1.45;color:#172b3a}
+.rs-bubble-btn{background:#0F1A25;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.rs-bubble-x{background:transparent;border:0;color:#8FA3B8;font-size:18px;cursor:pointer;padding:0 2px;align-self:flex-start}
+@media (max-width:480px){.rs-bubble{right:12px;bottom:150px}}
 </style>
 <div id="rs-chat-root">
   <button class="rs-chat-btn" id="rs-chat-fab" aria-label="Conversar com a Rotterdam Solutions" title="Fale com a Rotterdam">
     <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
   </button>
-  <div class="rs-chat-panel" id="rs-chat-panel" role="dialog" aria-label="Chat Rotterdam Solutions">
+  <div class="rs-bubble" id="rs-chat-bubble"><img src="assets/mascote.png" alt="Mascote Rotterdam"><div><p>Oi! Quer descobrir o nível de maturidade dos seus dados?</p><button class="rs-bubble-btn" id="rs-bubble-open">Conversar com o bot</button></div><button class="rs-bubble-x" id="rs-bubble-close" aria-label="Fechar">&times;</button></div>
+    <div class="rs-chat-panel" id="rs-chat-panel" role="dialog" aria-label="Chat Rotterdam Solutions">
     <div class="rs-chat-head">
-      <div class="rs-logo">&#9973;</div>
+      <div class="rs-logo"><img src="assets/mascote.png" alt="Mascote Rotterdam" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block"></div>
       <div><h3>Rotterdam Solutions</h3><p>Bot de atendimento &bull; responde na hora</p></div>
       <button class="rs-reset" id="rs-chat-reset" title="Nova conversa">&#8635;</button>
       <button id="rs-chat-close" title="Fechar" aria-label="Fechar chat">&times;</button>
@@ -190,7 +199,14 @@ function send(raw,fromBtn){
     case "c_desc":d.descricao=t;botSay("Obrigado! Já registrei sua solicitação e nossa equipe vai priorizar seu atendimento.");finish(false);break;
   }
 }
-function openChat(){panel.classList.add("rs-open");if(!started){started=true;start();}setTimeout(function(){input.focus();},50);}
+var bubble=document.getElementById("rs-chat-bubble");
+function bubbleDone(){try{sessionStorage.setItem("rs-bubble-done","1");}catch(e){}}
+function hideBubble(){if(bubble)bubble.classList.remove("rs-show");}
+function showBubble(){try{if(sessionStorage.getItem("rs-bubble-done"))return;}catch(e){}if(panel.classList.contains("rs-open"))return;if(bubble)bubble.classList.add("rs-show");}
+setTimeout(showBubble,6000);
+document.getElementById("rs-bubble-open").addEventListener("click",function(){hideBubble();bubbleDone();openChat();});
+document.getElementById("rs-bubble-close").addEventListener("click",function(){hideBubble();bubbleDone();});
+function openChat(){hideBubble();bubbleDone();panel.classList.add("rs-open");if(!started){started=true;start();}setTimeout(function(){input.focus();},50);}
 function closeChat(){panel.classList.remove("rs-open");}
 window.RotterdamChat={open:openChat,close:closeChat,toggle:function(){if(panel.classList.contains("rs-open"))closeChat();else openChat();}};
 document.getElementById("rs-chat-fab").addEventListener("click",function(){window.RotterdamChat.toggle();});
