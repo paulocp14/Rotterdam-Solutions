@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Área do cliente — Rotterdam Solutions</title>
+<meta name="description" content="Área do cliente da Rotterdam Solutions: acesso ao Rotterdam Analyst liberado no onboarding.">
+<link rel="icon" href="/favicon.ico">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #02081A;
+    color: #FFFFFF;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    position: relative;
+    overflow-x: hidden;
+  }
+  .glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .glow-rosa { width: 420px; height: 420px; background: #F255B6; top: -160px; left: -120px; }
+  .glow-azul { width: 460px; height: 460px; background: #5395E9; bottom: -200px; right: -140px; }
+  .glow-roxo { width: 300px; height: 300px; background: #E169C8; top: 40%; left: 55%; opacity: 0.28; }
+  .card {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 24px;
+    padding: 40px 32px;
+    text-align: center;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+  }
+  .logo { max-width: 240px; width: 70%; height: auto; margin: 0 auto 8px; display: block; }
+  .selo {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 6px 14px;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  h1 {
+    font-size: 32px;
+    line-height: 1.15;
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+  h1 .grad {
+    background: linear-gradient(90deg, #F255B6, #E169C8, #5395E9);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 14px;
+  }
+  p strong { color: #FFFFFF; }
+  .passos {
+    text-align: left;
+    margin: 24px 0;
+    padding: 20px 22px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 16px;
+  }
+  .passos div {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.82);
+    padding: 7px 0;
+  }
+  .passos .n {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #F255B6, #5395E9);
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .botoes { display: flex; flex-direction: column; gap: 12px; margin-top: 26px; }
+  .btn {
+    display: block;
+    text-decoration: none;
+    font-size: 15.5px;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 15px 24px;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+  .btn-grad {
+    background: linear-gradient(90deg, #F255B6, #E169C8, #5395E9);
+    color: #FFFFFF;
+  }
+  .btn-whats {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #FFFFFF;
+  }
+  .voltar {
+    display: inline-block;
+    margin-top: 24px;
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+  }
+  .voltar:hover { color: #FFFFFF; }
+  .rodape {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.45);
+    line-height: 1.6;
+  }
+  @media (max-width: 480px) {
+    .card { padding: 32px 22px; }
+    h1 { font-size: 27px; }
+  }
+</style>
+</head>
+<body>
+  <div class="glow glow-rosa"></div>
+  <div class="glow glow-roxo"></div>
+  <div class="glow glow-azul"></div>
+
+  <main class="card">
+    <img class="logo" src="/assets/logo-760.png" alt="Rotterdam Solutions">
+    <div class="selo">Área do cliente</div>
+    <h1>Seus dados, <span class="grad">prontos para decidir.</span></h1>
+    <p>Esta é a porta de entrada do <strong>Rotterdam Analyst</strong>, o painel onde o cliente acompanha o fechamento mensal, os indicadores do negócio e pergunta aos próprios dados.</p>
+    <p>O acesso é pessoal e <strong>liberado no onboarding</strong>, depois da contratação. Cada empresa entra no seu próprio espaço, com os seus números isolados.</p>
+
+    <div class="passos">
+      <div><span class="n">1</span><span>Você conversa com a EEVE no site e conta a necessidade da sua empresa.</span></div>
+      <div><span class="n">2</span><span>A equipe retorna com a proposta e, no aceite, faz o onboarding.</span></div>
+      <div><span class="n">3</span><span>Seu acesso à área do cliente é liberado com login próprio.</span></div>
+    </div>
+
+    <p>Já é cliente e precisa de ajuda com o acesso? Fale com a gente pelo WhatsApp <strong>(11) 93924-6289</strong>.</p>
+
+    <div class="botoes">
+      <a class="btn btn-grad" href="/">Conversar com a EEVE no site</a>
+      <a class="btn btn-whats" href="https://wa.me/5511939246289" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+    </div>
+
+    <a class="voltar" href="/">← Voltar para a página inicial</a>
+
+    <div class="rodape">
+      Rotterdam Solutions — Consultoria em Dados e Inteligência de Mercado<br>
+      Dados que transformam informação em decisão
+    </div>
+  </main>
+</body>
+</html>
