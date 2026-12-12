@@ -124,7 +124,7 @@ function jq({navigate:f}){return u("div",{className:"bg-white",children:p("div",
       <input type="text" id="rs-chat-text" placeholder="Digite sua mensagem&hellip;" autocomplete="off">
       <button id="rs-chat-send">Enviar</button>
     </div>
-    <div class="rs-chat-foot">O EEVE s&oacute; qualifica e registra &mdash; quem responde &eacute; a equipe.</div>
+    <div class="rs-chat-foot">EEVE &bull; assistente do produto &mdash; humano entra na exce&ccedil;&atilde;o.</div>
   </div>
 </div>
 <script>
@@ -141,7 +141,8 @@ function add(txt,cls){var d=el("div","rs-msg "+cls,txt);body.appendChild(d);body
 function opts(list){var w=el("div","rs-opts");list.forEach(function(o){var b=el("button",null,o.label);b.onclick=function(){w.remove();send(o.value,true);};w.appendChild(b);});body.appendChild(w);body.scrollTop=body.scrollHeight;}
 function botSay(t){add(t,"rs-bot");S.data.log.push("Bot: "+t);}
 function isUrgent(t){t=t.toLowerCase();return t.indexOf("falar com humano")>=0||t.indexOf("atendente")>=0||t.indexOf("humano")>=0;}
-function start(){S={step:"inicio",data:{origem:"Site",log:[]}};body.innerHTML="";botSay("Olá! Eu sou o EEVE, da Rotterdam Solutions. Para eu te atender melhor, você já é nosso cliente ou está conhecendo a gente agora?\n1 - Quero contratar / saber mais\n2 - Já sou cliente");opts([{label:"1 - Quero contratar / saber mais",value:"1"},{label:"2 - Já sou cliente",value:"2"}]);}
+function menuProduto(){botSay("Posso te mostrar o produto agora:\n1 - Testar uma pergunta de demonstração\n2 - Ver planos e preços\n3 - Fechamento Mensal gerenciado\n4 - Começar grátis / falar com a equipe\n5 - Já sou cliente");opts([{label:"1 - Testar uma pergunta",value:"1"},{label:"2 - Planos e preços",value:"2"},{label:"3 - Fechamento gerenciado",value:"3"},{label:"4 - Começar grátis",value:"4"},{label:"5 - Já sou cliente",value:"5"}]);}
+function start(){S={step:"inicio",data:{origem:"Site",log:[]}};body.innerHTML="";botSay("Olá! Eu sou o EEVE, assistente do Rotterdam Analyst. Pergunte aos seus dados e receba gráfico, tabela e o cálculo visível — mesmo número, toda vez.");menuProduto();}
 function finish(urgent){
   var d=S.data;
   d.tipo=d.tipo||"Não identificado";
@@ -180,9 +181,17 @@ function send(raw,fromBtn){
   var d=S.data;
   switch(S.step){
     case "inicio":
-      if(t==="1"){d.tipo="Novo lead";S.step="l_nome";botSay("Qual é o seu nome?");}
-      else if(t==="2"){d.tipo="Cliente atual";S.step="c_empresa";botSay("Qual é o nome da sua empresa?");}
-      else{botSay("Entendi! Pode escolher uma das opções acima? 1 ou 2");opts([{label:"1 - Quero contratar / saber mais",value:"1"},{label:"2 - Já sou cliente",value:"2"}]);}
+      if(t==="1"){d.tipo="Novo lead";d.necessidade="Análise de dados";botSay("Demonstração com dados fictícios de uma loja:\nPergunta: qual foi o faturamento do último mês?\nResposta: R$ 76.879,80, +34,3% contra o mês anterior. Margem de 42,0% e ticket médio de R$ 302,68.\nComo foi calculado: soma das vendas válidas do mês, preço divergente corrigido para o preço modal e linhas inválidas sinalizadas fora dos totais.\nCom os seus dados, a regra é definida uma vez e o número sai igual toda vez.");S.step="pos_demo";botSay("Quer começar grátis com os seus dados ou ver os planos?\n1 - Começar grátis\n2 - Ver planos e preços\n3 - Falar com a equipe");opts([{label:"1 - Começar grátis",value:"1"},{label:"2 - Planos e preços",value:"2"},{label:"3 - Falar com a equipe",value:"3"}]);}
+      else if(t==="2"){d.tipo="Novo lead";d.necessidade="Dashboard / BI";botSay("Planos do Rotterdam Analyst (por créditos: pergunta 3, PDF 10):\nGrátis R$ 0 — 6 créditos/dia, 1 fonte, 1 dashboard\nPlus R$ 99/mês — 4.000 créditos\nPro R$ 249/mês — 10.000 créditos, alertas e relatórios agendados\nTeam R$ 999/mês — 10 espaços de cliente\nBusiness R$ 2.499/mês — 25 espaços\nDetalhes e contratação: rotterdamsolutions.com/produto/");S.step="pos_demo";botSay("Quer começar grátis ou falar com a equipe?\n1 - Começar grátis\n2 - Ver planos e preços\n3 - Falar com a equipe");opts([{label:"1 - Começar grátis",value:"1"},{label:"2 - Planos e preços",value:"2"},{label:"3 - Falar com a equipe",value:"3"}]);}
+      else if(t==="3"){d.tipo="Novo lead";d.necessidade="Automação de planilhas / processos";botSay("Fechamento Mensal gerenciado: você envia a planilha até o dia 5 e recebe até o dia 10 o relatório executivo com faturamento, margem, produtos que mais vendem, comparativo e recomendações.\nPreço de fundador: R$ 497/mês para os 10 primeiros clientes, primeiro mês grátis, sem fidelidade.");S.step="pos_demo";botSay("Quer começar grátis ou falar com a equipe?\n1 - Começar grátis\n2 - Ver planos e preços\n3 - Falar com a equipe");opts([{label:"1 - Começar grátis",value:"1"},{label:"2 - Planos e preços",value:"2"},{label:"3 - Falar com a equipe",value:"3"}]);}
+      else if(t==="4"){d.tipo="Novo lead";S.step="l_nome";botSay("Ótimo! O cadastro grátis fica em rotterdamsolutions.com/comecar/ — sem cartão. Se preferir, registro seu contato aqui e a equipe te chama. Qual é o seu nome?");}
+      else if(t==="5"){d.tipo="Cliente atual";S.step="c_empresa";botSay("Qual é o nome da sua empresa?");}
+      else{botSay("Pode escolher uma das opções? 1, 2, 3, 4 ou 5");menuProduto();}
+      break;
+    case "pos_demo":
+      if(t==="1"||t==="3"){S.step="l_nome";botSay("Perfeito! Cadastro grátis em rotterdamsolutions.com/comecar/ — ou registro aqui e a equipe retorna. Qual é o seu nome?");}
+      else if(t==="2"){S.step="inicio";send("2",true);}
+      else{botSay("Pode escolher 1, 2 ou 3?");opts([{label:"1 - Começar grátis",value:"1"},{label:"2 - Planos e preços",value:"2"},{label:"3 - Falar com a equipe",value:"3"}]);}
       break;
     case "l_nome":d.nome=t;S.step="l_empresa";botSay("Qual é o nome da sua empresa?");break;
     case "l_empresa":d.empresa=t;S.step="l_ramo";botSay("Qual é o ramo ou a atividade da empresa? (ex.: comércio, indústria, serviços, saúde, tecnologia…)");break;
