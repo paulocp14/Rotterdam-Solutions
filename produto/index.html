@@ -137,16 +137,17 @@
         <h1>Todo o seu trabalho de análise, <span class="grad">em um só lugar.</span></h1>
         <p class="sub">Conecte os dados que a sua empresa já tem e transforme em resposta, dashboard, alerta e relatório — com regra fechada, cálculo visível e o mesmo número toda vez. Sem inventar dado, sem achismo.</p>
         <div class="pergunta">
-          <label for="q">Teste uma pergunta real</label>
-          <form action="/area-do-cliente/" method="get">
+          <label for="q">Teste uma pergunta real <span style="opacity:.75">(demonstração com dados fictícios)</span></label>
+          <form id="pergunta-demo">
             <input id="q" name="pergunta" type="text" placeholder="Ex.: qual categoria perdeu margem no último mês?" autocomplete="off">
             <button class="btn btn-grad" type="submit">Perguntar</button>
           </form>
           <div class="exemplos">
-            <a href="/area-do-cliente/?pergunta=Qual%20foi%20o%20faturamento%20do%20%C3%BAltimo%20m%C3%AAs%3F">Faturamento do mês</a>
-            <a href="/area-do-cliente/?pergunta=Quais%20produtos%20t%C3%AAm%20a%20maior%20margem%3F">Maior margem</a>
-            <a href="/area-do-cliente/?pergunta=Como%20est%C3%A1%20o%20caixa%20e%20o%20ponto%20de%20equil%C3%ADbrio%3F">Caixa e equilíbrio</a>
+            <a href="#" data-q="Qual foi o faturamento do último mês?">Faturamento do mês</a>
+            <a href="#" data-q="Quais produtos têm a maior margem?">Maior margem</a>
+            <a href="#" data-q="Como está o caixa e o ponto de equilíbrio?">Caixa e equilíbrio</a>
           </div>
+          <div id="resposta-demo" aria-live="polite" style="display:none;margin-top:16px;padding:16px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.05);font-size:15px;line-height:1.6"></div>
         </div>
         <p class="fontes">Funciona com os dados que você já tem: planilhas do PDV, CSV, Excel e bases estruturadas.</p>
       </div>
@@ -222,7 +223,7 @@ exceções sinalizadas: 3 linhas</div>
         <ul class="lista">
           <li>Acima, abaixo, variação percentual ou ausência de dado.</li>
           <li>Prévia histórica antes de ligar o alerta.</li>
-          <li>Aviso por e-mail e WhatsApp.</li>
+          <li>Aviso por e-mail; WhatsApp em breve.</li>
         </ul>
       </div>
       <div class="mock" aria-label="Exemplo ilustrativo de alerta com prévia histórica">
@@ -327,7 +328,7 @@ registro: cada execução fica gravada</div>
           <div class="nome">Grátis</div>
           <div class="preco">R$ 0</div>
           <ul><li>Conheça o analista com dados de demonstração</li><li>1 fonte de dados</li><li>1 dashboard</li></ul>
-          <a class="btn btn-ghost" href="/area-do-cliente/">Começar grátis</a>
+          <a class="btn btn-ghost" href="#pergunta-demo" onclick="document.getElementById('q').focus()">Testar com dados de demonstração</a>
         </div>
         <div class="plano">
           <div class="nome">Plus</div>
@@ -457,5 +458,28 @@ registro: cada execução fica gravada</div>
     </div>
   </div>
 </footer>
+<script>
+(function(){
+  var box=document.getElementById('resposta-demo'), input=document.getElementById('q');
+  function show(html){box.innerHTML=html;box.style.display='block';}
+  function calc(txt){return '<div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15);font-size:13px;opacity:.85"><strong>Como foi calculado</strong><br>'+txt+'</div>';}
+  function answer(q){
+    q=(q||'').toLowerCase();
+    if(/faturamento|receita|vendeu|vendas/.test(q)){
+      show('<strong>R$ 76.879,80</strong> de faturamento no mês de demonstração, <strong>+34,3%</strong> contra o mês anterior.'+calc('período: último mês fechado (base fictícia de demonstração)<br>regra: preço divergente → preço modal; linhas inválidas sinalizadas como exceção, fora dos totais'));
+    } else if(/margem|lucro|categoria|produto/.test(q)){
+      show('Margem de contribuição de <strong>42,0%</strong> no mês de demonstração (<strong>R$ 32.309,86</strong> sobre R$ 76.879,80). O ranking por produto e categoria sai da sua planilha, com a mesma regra.'+calc('margem = (receita − custo) / receita<br>período: último mês fechado (base fictícia de demonstração)'));
+    } else if(/ticket/.test(q)){
+      show('Ticket médio de <strong>R$ 302,68</strong> no mês de demonstração.'+calc('ticket = faturamento / pedidos<br>período: último mês fechado (base fictícia de demonstração)'));
+    } else if(/caixa|equil/.test(q)){
+      show('Nesta demonstração só há dados de vendas, então não invento caixa nem ponto de equilíbrio. Com as suas despesas fixas no onboarding, esses dois indicadores entram no fechamento mensal.'+calc('escopo da demonstração: faturamento, margem e ticket<br>caixa e equilíbrio exigem a base de despesas da empresa'));
+    } else {
+      show('Fora do escopo desta demonstração — e o analista não chuta. Experimente: <em>faturamento do mês</em>, <em>margem</em> ou <em>ticket médio</em>. Com os dados da sua empresa, o escopo é definido no onboarding.');
+    }
+  }
+  document.getElementById('pergunta-demo').addEventListener('submit',function(e){e.preventDefault();answer(input.value);});
+  document.querySelectorAll('[data-q]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();input.value=a.getAttribute('data-q');answer(input.value);});});
+})();
+</script>
 </body>
 </html>
