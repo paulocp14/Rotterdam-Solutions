@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produto — Rotterdam Analyst | Rotterdam Solutions</title>
+<meta name="description" content="Rotterdam Analyst: pergunte aos seus dados, dashboards, alertas, relatórios agendados e Fechamento Mensal BIaaS para PMEs. Dados que transformam informação em decisão.">
+<link rel="icon" href="/favicon.ico">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#02081A;color:#fff;overflow-x:hidden}
+  a{color:inherit}
+  .glow{position:fixed;border-radius:50%;filter:blur(100px);opacity:.4;pointer-events:none;z-index:0}
+  .glow-rosa{width:460px;height:460px;background:#F255B6;top:-180px;left:-140px}
+  .glow-azul{width:500px;height:500px;background:#5395E9;bottom:-220px;right:-160px}
+  .glow-roxo{width:340px;height:340px;background:#E169C8;top:45%;left:60%;opacity:.22}
+  header{position:sticky;top:0;z-index:50;background:rgba(2,8,26,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.09)}
+  .header-in{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:26px}
+  .header-in .logo{height:44px;width:auto;display:block}
+  nav.main{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+  nav.main a{text-decoration:none;font-size:14.5px;font-weight:500;letter-spacing:.02em;color:rgba(255,255,255,.8)}
+  nav.main a:hover,nav.main a.ativo{color:#fff}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:13px 26px;font-size:15px;transition:opacity .2s,transform .2s}
+  .btn:hover{opacity:.92;transform:translateY(-1px)}
+  .btn-grad{background:linear-gradient(90deg,#F255B6,#E169C8,#5395E9);color:#fff}
+  .btn-ghost{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.28);color:#fff}
+  .btn-header{padding:10px 20px;font-size:13.5px;white-space:nowrap}
+  main{position:relative;z-index:1}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  section{padding:72px 0}
+  .selo{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;background:rgba(255,255,255,.06);margin-bottom:20px}
+  h1{font-size:52px;line-height:1.08;font-weight:800;letter-spacing:-.01em}
+  h2{font-size:36px;line-height:1.15;font-weight:800;margin-bottom:14px}
+  h3{font-size:19px;font-weight:700;margin-bottom:8px}
+  .grad{background:linear-gradient(90deg,#F255B6,#E169C8,#5395E9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+  .sub{font-size:18px;line-height:1.65;color:rgba(255,255,255,.78);max-width:720px;margin-top:18px}
+  .hero{padding:64px 0 40px;text-align:left}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+  .video-box{border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 80px rgba(0,0,0,.5);background:#000}
+  .video-box video{width:100%;height:auto;display:block}
+  .pergunta{margin-top:30px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:18px;backdrop-filter:blur(12px)}
+  .pergunta label{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.65);display:block;margin-bottom:10px}
+  .pergunta form{display:flex;gap:10px}
+  .pergunta input{flex:1;min-width:0;background:rgba(2,8,26,.6);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:13px 18px;color:#fff;font-size:15px;outline:none}
+  .pergunta input:focus{border-color:#E169C8}
+  .pergunta button{border:0;cursor:pointer}
+  .exemplos{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+  .exemplos a{font-size:13px;text-decoration:none;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 12px}
+  .exemplos a:hover{color:#fff;border-color:#E169C8}
+  .fontes{margin-top:18px;font-size:14px;color:rgba(255,255,255,.6)}
+  .num{font-size:13px;font-weight:800;letter-spacing:.2em;color:#E169C8;margin-bottom:10px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:26px;backdrop-filter:blur(12px)}
+  .card p{font-size:15px;line-height:1.65;color:rgba(255,255,255,.76)}
+  .mock{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:24px;backdrop-filter:blur(12px);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+  .mock .pergunta-ex{font-size:15px;font-weight:600;margin-bottom:16px}
+  .barras{display:flex;align-items:flex-end;gap:10px;height:130px;margin:10px 0 6px}
+  .barra{flex:1;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#27A8FF,#5395E9)}
+  .barra.destaque{background:linear-gradient(180deg,#F255B6,#E169C8)}
+  .rotulos{display:flex;gap:10px;font-size:11.5px;color:rgba(255,255,255,.55)}
+  .rotulos span{flex:1;text-align:center}
+  .calculo{margin-top:16px;background:rgba(2,8,26,.65);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.82);overflow-x:auto;white-space:pre}
+  .kpi{font-size:30px;font-weight:800}
+  .kpi-label{font-size:13px;color:rgba(255,255,255,.62);margin-top:4px;line-height:1.5}
+  .delta{font-size:13px;font-weight:700;color:#73CC80}
+  ul.lista{list-style:none;margin-top:14px}
+  ul.lista li{font-size:15px;line-height:1.6;color:rgba(255,255,255,.78);padding:6px 0 6px 26px;position:relative}
+  ul.lista li::before{content:"";position:absolute;left:2px;top:14px;width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#F255B6,#5395E9)}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:2px}
+  .tag-breve{background:rgba(225,105,200,.18);color:#F2A9DE;border:1px solid rgba(225,105,200,.45)}
+  .tag-ok{background:rgba(115,204,128,.14);color:#9FE3AA;border:1px solid rgba(115,204,128,.4)}
+  .destaque-fechamento{background:linear-gradient(120deg,rgba(242,85,182,.16),rgba(225,105,200,.12),rgba(83,149,233,.16));border:1px solid rgba(225,105,200,.45);border-radius:24px;padding:34px}
+  .planos{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:30px}
+  .plano{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:20px;padding:24px;display:flex;flex-direction:column}
+  .plano.popular{border-color:#E169C8;box-shadow:0 20px 50px rgba(225,105,200,.22)}
+  .plano .nome{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+  .plano .preco{font-size:32px;font-weight:800;margin:12px 0 2px}
+  .plano .preco small{font-size:14px;font-weight:600;color:rgba(255,255,255,.6)}
+  .plano ul{list-style:none;margin:16px 0 22px;flex:1}
+  .plano li{font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.76);padding:4px 0}
+  .plano .btn{text-align:center;padding:12px 16px;font-size:14px}
+  details{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px 22px;margin-bottom:12px}
+  summary{font-size:16px;font-weight:700;cursor:pointer}
+  details p{margin-top:10px;font-size:15px;line-height:1.65;color:rgba(255,255,255,.76)}
+  .eeve{background:linear-gradient(120deg,rgba(242,85,182,.18),rgba(83,149,233,.18));border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:40px;text-align:center}
+  footer{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.1);background:rgba(2,8,26,.7);padding:56px 0 34px;margin-top:20px}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+  footer .logo{height:52px;width:auto;margin-bottom:14px}
+  footer p,footer li{font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.66)}
+  footer ul{list-style:none}
+  footer a{text-decoration:none}
+  footer a:hover{color:#fff}
+  .footer-titulo{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:16px}
+  .footer-base{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.09);font-size:12.5px;color:rgba(255,255,255,.45);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  @media(max-width:1020px){.planos{grid-template-columns:repeat(2,1fr)}.grid4{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:860px){
+    h1{font-size:38px}h2{font-size:29px}section{padding:52px 0}
+    .hero-grid,.grid2{grid-template-columns:1fr}
+    .grid3{grid-template-columns:1fr}
+    nav.main{display:none}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .pergunta form{flex-direction:column}
+  }
+  @media(max-width:520px){.planos,.grid4,.footer-grid{grid-template-columns:1fr}.header-in{gap:14px}.btn-header{display:none}}
+</style>
+</head>
+<body>
+<div class="glow glow-rosa"></div>
+<div class="glow glow-roxo"></div>
+<div class="glow glow-azul"></div>
+
+<header>
+  <div class="header-in">
+    <a href="/#inicio" aria-label="Rotterdam Solutions — início"><img class="logo" src="/assets/logo.png" alt="Rotterdam Solutions"></a>
+    <nav class="main" aria-label="Navegação principal">
+      <a href="/#inicio">Início</a>
+      <a href="/#solucoes">Soluções</a>
+      <a href="/#cases">Cases</a>
+      <a href="/#sobre">Sobre</a>
+      <a href="/#contato">Contato</a>
+      <a href="/produto/" class="ativo">Produto</a>
+      <a href="/area-do-cliente/">Área do cliente</a>
+    </nav>
+    <a class="btn btn-grad btn-header" href="/#contato">Solicitar diagnóstico</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="selo">Rotterdam Analyst • BI como Serviço</span>
+        <h1>Todo o seu trabalho de análise, <span class="grad">em um só lugar.</span></h1>
+        <p class="sub">Conecte os dados que a sua empresa já tem e transforme em resposta, dashboard, alerta e relatório — com regra fechada, cálculo visível e o mesmo número toda vez. Sem inventar dado, sem achismo.</p>
+        <div class="pergunta">
+          <label for="q">Teste uma pergunta real</label>
+          <form action="/area-do-cliente/" method="get">
+            <input id="q" name="pergunta" type="text" placeholder="Ex.: qual categoria perdeu margem no último mês?" autocomplete="off">
+            <button class="btn btn-grad" type="submit">Perguntar</button>
+          </form>
+          <div class="exemplos">
+            <a href="/area-do-cliente/?pergunta=Qual%20foi%20o%20faturamento%20do%20%C3%BAltimo%20m%C3%AAs%3F">Faturamento do mês</a>
+            <a href="/area-do-cliente/?pergunta=Quais%20produtos%20t%C3%AAm%20a%20maior%20margem%3F">Maior margem</a>
+            <a href="/area-do-cliente/?pergunta=Como%20est%C3%A1%20o%20caixa%20e%20o%20ponto%20de%20equil%C3%ADbrio%3F">Caixa e equilíbrio</a>
+          </div>
+        </div>
+        <p class="fontes">Funciona com os dados que você já tem: planilhas do PDV, CSV, Excel e bases estruturadas.</p>
+      </div>
+      <div class="video-box">
+        <video src="/assets/hero-video.mp4" poster="/assets/hero.jpg" autoplay muted loop playsinline aria-label="Vídeo demonstrativo da Rotterdam Solutions"></video>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 ANÁLISE CONVERSACIONAL -->
+  <section>
+    <div class="wrap grid2">
+      <div>
+        <div class="num">01 — ANÁLISE CONVERSACIONAL</div>
+        <h2>Pergunte aos seus dados. <span class="grad">E continue cavando.</span></h2>
+        <p class="sub">Em linguagem natural, como você falaria com um analista: faturamento, margem, ranking de produtos, curva ABC, ticket médio, comparativo com o mês anterior. Cada resposta vem com gráfico, tabela e o bloco “como foi calculado” — período, recorte e regra explícitos.</p>
+        <ul class="lista">
+          <li>Regra de métrica definida no onboarding e conferida — o número não muda de uma pergunta para outra.</li>
+          <li>Fora do escopo, o analista recusa e sugere o caminho, em vez de inventar.</li>
+          <li>Linhas inválidas da planilha são sinalizadas como exceção, nunca somem em silêncio.</li>
+        </ul>
+      </div>
+      <div class="mock" aria-label="Exemplo ilustrativo de resposta do analista">
+        <div class="pergunta-ex">“Qual categoria perdeu margem no último mês?”</div>
+        <div class="barras">
+          <div class="barra" style="height:55%"></div>
+          <div class="barra" style="height:72%"></div>
+          <div class="barra destaque" style="height:38%"></div>
+          <div class="barra" style="height:84%"></div>
+          <div class="barra" style="height:66%"></div>
+        </div>
+        <div class="rotulos"><span>Mercearia</span><span>Bebidas</span><span>Limpeza</span><span>Organização</span><span>Higiene</span></div>
+        <div class="calculo">como foi calculado
+período: último mês fechado
+margem = (receita − custo) / receita
+regra: preço divergente → preço modal
+exceções sinalizadas: 3 linhas</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 DASHBOARDS -->
+  <section>
+    <div class="wrap grid2">
+      <div class="mock" aria-label="Exemplo ilustrativo de dashboard executivo">
+        <div class="grid3" style="gap:14px">
+          <div><div class="kpi">R$ 76,9 mil</div><div class="kpi-label">Receita do mês <span class="delta">▲ 34,3% vs. mês anterior</span></div></div>
+          <div><div class="kpi">42,0%</div><div class="kpi-label">Margem de contribuição</div></div>
+          <div><div class="kpi">R$ 302,68</div><div class="kpi-label">Ticket médio</div></div>
+        </div>
+        <p style="margin-top:16px;font-size:13px;color:rgba(255,255,255,.55)">Valores ilustrativos de demonstração.</p>
+      </div>
+      <div>
+        <div class="num">02 — DASHBOARDS</div>
+        <h2>Transforme a resposta em dashboard <span class="grad">que as pessoas abrem.</span></h2>
+        <p class="sub">O dashboard executivo de uma página reúne os indicadores essenciais da PME, com termômetro do mês, diagnóstico em três pontos e plano de ação. Filtros por período e categoria, e a mesma estrutura reutilizável para cada cliente, no seu próprio espaço isolado.</p>
+        <ul class="lista">
+          <li>Visão comparativa mês a mês (MoM) e ano a ano (YoY).</li>
+          <li>Cada empresa no seu workspace, com os seus números isolados.</li>
+          <li>Identidade visual da sua marca no painel do cliente.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 ALERTAS -->
+  <section>
+    <div class="wrap grid2">
+      <div>
+        <div class="num">03 — ALERTAS</div>
+        <h2>Saiba quando um número mexe, <span class="grad">antes de virar problema.</span></h2>
+        <p class="sub">Configure alertas de margem abaixo do piso, queda de faturamento, despesa fora do padrão ou dado que parou de chegar. Antes de ativar, você vê a prévia: quantas vezes aquele alerta teria disparado no histórico — sem ruído, sem spam.</p>
+        <ul class="lista">
+          <li>Acima, abaixo, variação percentual ou ausência de dado.</li>
+          <li>Prévia histórica antes de ligar o alerta.</li>
+          <li>Aviso por e-mail e WhatsApp.</li>
+        </ul>
+      </div>
+      <div class="mock" aria-label="Exemplo ilustrativo de alerta com prévia histórica">
+        <h3>Margem de Limpeza abaixo de 30%</h3>
+        <p style="font-size:15px;line-height:1.65;color:rgba(255,255,255,.76)">Prévia nos últimos 90 dias: este alerta teria disparado <strong>4 vezes</strong>, sempre na última semana do mês.</p>
+        <div class="calculo">condição: margem_categoria &lt; 30%
+janela: fechamento mensal
+canal: e-mail + WhatsApp</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 RELATÓRIOS AGENDADOS -->
+  <section>
+    <div class="wrap grid2">
+      <div class="mock" aria-label="Exemplo ilustrativo de relatório agendado">
+        <h3>Relatório executivo — toda segunda, 8h</h3>
+        <p style="font-size:15px;line-height:1.65;color:rgba(255,255,255,.76)">Reexecuta com os dados mais recentes e envia o resumo pronto. Responda na conversa para aprofundar qualquer ponto.</p>
+        <div class="calculo">agenda: semanal, seg 08:00
+conteúdo: 6 indicadores + 3 pontos
+registro: cada execução fica gravada</div>
+      </div>
+      <div>
+        <div class="num">04 — RELATÓRIOS AGENDADOS</div>
+        <h2>Relatório recorrente, <span class="grad">sem precisar pedir.</span></h2>
+        <p class="sub">O fechamento roda no calendário: planilha até o dia 5, relatório até o dia 10. Relatórios semanais e mensais são gerados com dados frescos, registrados e entregues — e cada execução fica no histórico para conferência.</p>
+        <ul class="lista">
+          <li>Resumo executivo de uma página, direto ao ponto.</li>
+          <li>Histórico de execuções auditável.</li>
+          <li>Planilha tratada de volta, pronta para conferir.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMBUTIDO + DATA FLOWS -->
+  <section>
+    <div class="wrap grid2">
+      <div class="card">
+        <h3>Analytics embutido, com a sua marca</h3>
+        <p>Coloque um analista de dados dentro do portal do seu cliente, com a identidade da sua empresa e isolamento por cliente: cada um pergunta apenas aos próprios números. Ideal para agências e escritórios que reportam para vários clientes.</p>
+      </div>
+      <div class="card">
+        <h3>Data Flows: dado fresco no agendamento</h3>
+        <p>Fluxos que puxam, limpam, juntam e entregam os dados no destino certo — planilha tratada, base organizada, painel atualizado — com registro de cada execução e exceção sinalizada, no modelo de automação com o mínimo de IA na execução: o código roda sempre igual, a IA só entra na exceção.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FECHAMENTO MENSAL BIaaS -->
+  <section>
+    <div class="wrap">
+      <div class="num">FECHAMENTO MENSAL — BI COMO SERVIÇO</div>
+      <h2>Os 6 indicadores que uma PME precisa, <span class="grad">todo mês, prontos.</span></h2>
+      <p class="sub">Você envia a planilha até o dia 5; até o dia 10 recebe o relatório executivo com comparativo e resumo em três pontos: o que avançou, o que exige atenção e o foco prático do mês seguinte.</p>
+      <div class="grid3" style="margin-top:30px">
+        <div class="card"><h3>Receita e margem</h3><p>Receita líquida e margem de contribuição em %, por produto e categoria.</p></div>
+        <div class="card"><h3>Fluxo de caixa operacional</h3><p>O caixa que a operação gera, sem maquiagem de competência.</p></div>
+        <div class="card"><h3>Despesas fixas × equilíbrio</h3><p>Quanto precisa vender para empatar — e quanto passou disso.</p></div>
+        <div class="card"><h3>Mix por canal e produto</h3><p>Concentração e dependência: onde o faturamento realmente mora.</p></div>
+        <div class="card"><h3>Ticket médio e volume</h3><p>Ticket, pedidos e clientes ativos, mês a mês.</p></div>
+        <div class="card"><h3>Conversão e retenção</h3><p>Quem volta, quem some e o que isso custa.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FERRAMENTAS -->
+  <section>
+    <div class="wrap">
+      <div class="num">CAIXA DE FERRAMENTAS</div>
+      <h2>Tudo que um analista procuraria, <span class="grad">sem promessa vazia.</span></h2>
+      <p class="sub">O que já funciona está marcado; o que está a caminho, também. Transparência faz parte do produto.</p>
+      <div class="grid4" style="margin-top:30px">
+        <div class="card"><h3>Pergunte aos dados<span class="tag tag-ok">no ar</span></h3><p>Chat com gráfico, tabela e cálculo visível.</p></div>
+        <div class="card"><h3>Dashboard executivo<span class="tag tag-ok">no ar</span></h3><p>6 indicadores, termômetro e plano de ação.</p></div>
+        <div class="card"><h3>Alertas com prévia<span class="tag tag-ok">no ar</span></h3><p>Prévia histórica antes de ativar.</p></div>
+        <div class="card"><h3>Relatórios agendados<span class="tag tag-ok">no ar</span></h3><p>Geração e registro de cada execução.</p></div>
+        <div class="card"><h3>Regras de métrica<span class="tag tag-ok">no ar</span></h3><p>Definições por cliente, conferidas.</p></div>
+        <div class="card"><h3>Importação CSV e Excel<span class="tag tag-ok">no ar</span></h3><p>Planilha do PDV direto para a análise.</p></div>
+        <div class="card"><h3>Projetos por cliente<span class="tag tag-ok">no ar</span></h3><p>Workspaces isolados, um por empresa.</p></div>
+        <div class="card"><h3>Agente no WhatsApp<span class="tag tag-breve">em breve</span></h3><p>Perguntas e avisos direto no WhatsApp.</p></div>
+        <div class="card"><h3>Conectores de PDV<span class="tag tag-breve">em breve</span></h3><p>Coleta automática da fonte.</p></div>
+        <div class="card"><h3>Apresentações<span class="tag tag-breve">em breve</span></h3><p>Do relatório para a reunião em um clique.</p></div>
+        <div class="card"><h3>White-label completo<span class="tag tag-breve">em breve</span></h3><p>Domínio e marca do parceiro.</p></div>
+        <div class="card"><h3>APIs personalizadas<span class="tag tag-breve">em breve</span></h3><p>Integração com o seu sistema.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANOS -->
+  <section id="planos">
+    <div class="wrap">
+      <div class="num">PLANOS</div>
+      <h2>Comece grátis. <span class="grad">Cresça no seu ritmo.</span></h2>
+      <div class="destaque-fechamento" style="margin-top:26px">
+        <h3>Fechamento Mensal gerenciado — vagas de fundador</h3>
+        <p style="font-size:16px;line-height:1.65;color:rgba(255,255,255,.85);max-width:820px">Nos planos abaixo, você opera a ferramenta. No <strong>gerenciado</strong>, a Rotterdam opera por você: planilha até o dia 5, relatório executivo até o dia 10, planilha tratada de volta e suporte por e-mail e WhatsApp. <strong>R$ 497/mês para os 10 primeiros clientes</strong> (valor cheio R$ 990/mês), <strong>primeiro mês grátis</strong>, sem fidelidade — cancele quando quiser.</p>
+        <p style="margin-top:20px"><a class="btn btn-grad" href="https://wa.me/5511939246289?text=Quero%20uma%20vaga%20de%20fundador%20do%20Fechamento%20Mensal%20(R%24%20497%2Fm%C3%AAs)" target="_blank" rel="noopener noreferrer">Garantir vaga de fundador</a></p>
+      </div>
+      <div class="planos">
+        <div class="plano">
+          <div class="nome">Grátis</div>
+          <div class="preco">R$ 0</div>
+          <ul><li>Conheça o analista com dados de demonstração</li><li>1 fonte de dados</li><li>1 dashboard</li></ul>
+          <a class="btn btn-ghost" href="/area-do-cliente/">Começar grátis</a>
+        </div>
+        <div class="plano">
+          <div class="nome">Plus</div>
+          <div class="preco">R$ 99<small>/mês</small></div>
+          <ul><li>Para quem analisa o próprio negócio</li><li>Fontes e dashboards ampliados</li><li>Alertas e relatórios agendados</li></ul>
+          <a class="btn btn-ghost" href="https://wa.me/5511939246289?text=Quero%20conhecer%20o%20plano%20Plus%20do%20Rotterdam%20Analyst" target="_blank" rel="noopener noreferrer">Falar com a equipe</a>
+        </div>
+        <div class="plano popular">
+          <div class="nome">Pro <span class="tag tag-breve">mais popular</span></div>
+          <div class="preco">R$ 249<small>/mês</small></div>
+          <ul><li>Análise completa para a PME</li><li>Regras de métrica por negócio</li><li>Fechamento mensal integrado</li></ul>
+          <a class="btn btn-grad" href="https://wa.me/5511939246289?text=Quero%20conhecer%20o%20plano%20Pro%20do%20Rotterdam%20Analyst" target="_blank" rel="noopener noreferrer">Falar com a equipe</a>
+        </div>
+        <div class="plano">
+          <div class="nome">Team</div>
+          <div class="preco">R$ 999<small>/mês</small></div>
+          <ul><li>Até 10 workspaces de cliente</li><li>Chat white-label no portal do cliente</li><li>Para agências e escritórios</li></ul>
+          <a class="btn btn-ghost" href="https://wa.me/5511939246289?text=Quero%20conhecer%20o%20plano%20Team%20do%20Rotterdam%20Analyst" target="_blank" rel="noopener noreferrer">Falar com a equipe</a>
+        </div>
+        <div class="plano">
+          <div class="nome">Business</div>
+          <div class="preco">R$ 2.499<small>/mês</small></div>
+          <ul><li>Até 25 workspaces de cliente</li><li>Governança e acesso por membro</li><li>Suporte prioritário</li></ul>
+          <a class="btn btn-ghost" href="https://wa.me/5511939246289?text=Quero%20conhecer%20o%20plano%20Business%20do%20Rotterdam%20Analyst" target="_blank" rel="noopener noreferrer">Falar com a equipe</a>
+        </div>
+      </div>
+      <p style="margin-top:18px;font-size:14px;color:rgba(255,255,255,.6)">Setup e onboarding definidos no diagnóstico, com limites de escopo claros: fontes de dados, frequência de atualização, indicadores e análises extras combinados antes de começar.</p>
+    </div>
+  </section>
+
+  <!-- SEGURANÇA -->
+  <section>
+    <div class="wrap grid2">
+      <div>
+        <div class="num">SEGURANÇA E CONFIANÇA</div>
+        <h2>Seus números, <span class="grad">só seus.</span></h2>
+        <p class="sub">Cada empresa trabalha no seu espaço isolado. Os dados não treinam modelos, o acesso é por membro e cada execução fica registrada para auditoria. E o principal: regra fechada — o mesmo dado, com a mesma regra, gera o mesmo número, sempre.</p>
+      </div>
+      <div class="card">
+        <ul class="lista" style="margin-top:0">
+          <li>Isolamento por cliente, do dado à resposta.</li>
+          <li>Cálculo visível em toda resposta.</li>
+          <li>Exceções sinalizadas, nunca escondidas.</li>
+          <li>Período e recorte explícitos em cada número.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="wrap" style="max-width:860px">
+      <div class="num">PERGUNTAS FREQUENTES</div>
+      <h2 style="margin-bottom:26px">Antes de começar</h2>
+      <details><summary>Preciso trocar meu sistema para usar?</summary><p>Não. Começamos com o que você já tem: a planilha exportada do PDV, um CSV ou Excel. A coleta é padronizada no onboarding.</p></details>
+      <details><summary>Como funciona o Fechamento Mensal gerenciado?</summary><p>Você envia a planilha até o dia 5 e recebe até o dia 10 o relatório executivo com os 6 indicadores, comparativo com o mês anterior, resumo em três pontos e a planilha tratada de volta. Primeiro mês grátis para as vagas de fundador, sem fidelidade.</p></details>
+      <details><summary>O analista inventa números?</summary><p>Não. As regras de métrica são definidas e conferidas no onboarding, o cálculo fica visível em cada resposta e linhas inválidas são sinalizadas como exceção. Fora do escopo, ele recusa em vez de chutar.</p></details>
+      <details><summary>Serve para quem atende vários clientes?</summary><p>Sim. Nos planos Team e Business, cada cliente tem o seu workspace isolado e o chat pode ir para o portal dele com a sua marca.</p></details>
+      <details><summary>Como começo?</summary><p>Converse com a EEVE no site ou chame no WhatsApp (11) 93924-6289. A gente entende a necessidade, faz o diagnóstico e libera o acesso no onboarding.</p></details>
+    </div>
+  </section>
+
+  <!-- EEVE -->
+  <section>
+    <div class="wrap">
+      <div class="eeve">
+        <h2>Fale com o EEVE e comece a organizar seus dados</h2>
+        <p class="sub" style="margin:14px auto 26px">Conversa gratuita, sem compromisso: a EEVE entende a necessidade da sua empresa e a equipe retorna com o próximo passo.</p>
+        <a class="btn btn-grad" href="/#inicio">Conversar com a EEVE no site</a>
+        <a class="btn btn-ghost" href="https://wa.me/5511939246289" target="_blank" rel="noopener noreferrer" style="margin-left:10px">Chamar no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <img class="logo" src="/assets/logo.png" alt="Rotterdam Solutions">
+        <p><strong style="color:#fff">Rotterdam Solutions</strong> — Consultoria em Dados e Inteligência de Mercado.<br>Dados que transformam informação em decisão.</p>
+        <p style="margin-top:10px">CNPJ 40.856.140/0001-80<br>São Paulo - SP</p>
+      </div>
+      <div>
+        <div class="footer-titulo">Navegação</div>
+        <ul>
+          <li><a href="/#inicio">Início</a></li>
+          <li><a href="/#solucoes">Soluções</a></li>
+          <li><a href="/#solucoes">Data Analytics</a></li>
+          <li><a href="/#solucoes">Inteligência de Mercado</a></li>
+          <li><a href="/#solucoes">IA para Negócios</a></li>
+          <li><a href="/#solucoes">Base de Dados &amp; Pipelines</a></li>
+          <li><a href="/#cases">Cases</a></li>
+          <li><a href="/#sobre">Sobre</a></li>
+          <li><a href="/#contato">Contato</a></li>
+          <li><a href="/produto/">Produto</a></li>
+          <li><a href="/area-do-cliente/">Área do cliente</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-titulo">Institucional / Legal</div>
+        <ul>
+          <li><a href="/#sobre">Quem Somos</a></li>
+          <li><a href="/#sobre">Responsabilidades</a></li>
+          <li><a href="/">Termos de Uso</a></li>
+          <li><a href="/">Política de Privacidade</a></li>
+          <li><a href="/">LGPD</a></li>
+          <li><a href="/">Cookies</a></li>
+          <li><a href="/">NDA Modelo</a></li>
+          <li><a href="/">SLA - Nível de Serviço</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-titulo">Contato &amp; Redes</div>
+        <ul>
+          <li><a href="mailto:rotterdamsolutions@outlook.com">rotterdamsolutions@outlook.com</a></li>
+          <li><a href="https://wa.me/5511939246289" target="_blank" rel="noopener noreferrer">WhatsApp (11) 93924-6289</a></li>
+          <li><a href="https://www.linkedin.com/company/rotterdam-solutions/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@RotterdamSolutionsBR" target="_blank" rel="noopener noreferrer">YouTube @RotterdamSolutionsBR</a></li>
+          <li><a href="https://rotterdamsolutions.com">rotterdamsolutions.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© Rotterdam Solutions — São Paulo - SP</span>
+      <span>ROTTERDAM LABS NL • AUTO BI TECHNOLOGY</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
