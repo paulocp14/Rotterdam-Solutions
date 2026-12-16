@@ -95,26 +95,53 @@ footer{background:#2D3F54;color:#dbe3ea;padding:56px 6% 34px}footer a{color:#fff
 @media (max-width:480px){.rs-bubble{right:12px;bottom:150px}}
 
 </style>
+
+<style>
+/* Tela intermediária Rotterdam: logo animado enquanto app/API acordam,
+   para o usuário nunca ver a tela de despertar da hospedagem. */
+.rs-preparando{display:none;position:fixed;inset:0;z-index:10000;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:#fff;background:radial-gradient(900px 520px at 50% -10%,#35506e 0%,#2D3F54 46%,#16222f 100%);font-family:Inter,system-ui,sans-serif}
+.rs-preparando.aberto{display:flex}
+.rs-preparando-wrap{position:relative;width:168px;height:168px;display:flex;align-items:center;justify-content:center}
+.rs-preparando-logo{width:132px;height:132px;object-fit:contain;border-radius:30px;animation:rs-flutua 2.4s ease-in-out infinite;filter:drop-shadow(0 18px 34px rgba(0,0,0,.38))}
+.rs-preparando-anel{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(115,204,128,.22);border-top-color:#73CC80;border-right-color:#00D4C6;animation:rs-gira 1.15s linear infinite}
+.rs-preparando h2{margin:4px 0 0;color:#fff;font-family:Sora,Inter,sans-serif}
+.rs-preparando p{margin:0;color:#c7d2de;max-width:440px}
+.rs-preparando-barra{width:min(300px,78vw);height:6px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:6px}
+.rs-preparando-barra span{display:block;height:100%;width:42%;border-radius:999px;background:linear-gradient(90deg,#73CC80,#00D4C6);animation:rs-barra 1.25s ease-in-out infinite}
+.rs-preparando-nota{color:#93a7ba!important;font-size:13px}
+@keyframes rs-gira{to{transform:rotate(360deg)}}
+@keyframes rs-flutua{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.035)}}
+@keyframes rs-barra{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+@media (prefers-reduced-motion:reduce){.rs-preparando-logo,.rs-preparando-anel,.rs-preparando-barra span{animation:none}}
+</style>
 </head>
 <body>
+<div class="rs-preparando" id="rs-preparando" role="status" aria-live="polite" aria-label="Preparando seu plano">
+  <div class="rs-preparando-wrap"><span class="rs-preparando-anel" aria-hidden="true"></span><img class="rs-preparando-logo" src="assets/logo.png" alt="Rotterdam Solutions" width="132" height="132"></div>
+  <h2 id="rs-preparando-titulo">Preparando seu plano...</h2>
+  <p id="rs-preparando-sub">Só um instante — estamos abrindo seu ambiente Rotterdam.</p>
+  <div class="rs-preparando-barra" aria-hidden="true"><span></span></div>
+  <p class="rs-preparando-nota">Na primeira abertura pode levar até um minuto. Não feche esta página.</p>
+</div>
 <header><div class="nav">
 <a class="logo" href="#inicio"><img src="assets/logo.png" alt="Rotterdam Solutions"><span>Rotterdam<br>Solutions</span></a>
 <nav>
 <a href="#plataforma">Plataforma</a><a href="#produtos">Produtos</a><a href="#planos">Preços</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
 <a href="https://app.rotterdamsolutions.com/">Área do cliente</a>
 </nav>
-<a class="btn verde" style="margin:0" href="https://app.rotterdamsolutions.com/?cadastro=1">Experimente grátis</a>
+<a class="btn verde" style="margin:0" href="https://app.rotterdamsolutions.com/?cadastro=1">Teste 7 dias grátis</a>
 </div></header>
 
 <main id="inicio">
 <section class="hero"><div class="wrap hero-grid">
 <div>
 <p class="eyebrow">Plataforma SaaS empresarial</p>
+<p><span class="badge">Rotterdam Analyst: 7 dias grátis, sem cartão</span></p>
 <h1>Uma plataforma.<br>Quatro produtos.</h1>
-<p class="lead">ERP, CRM, Service Desk e Analyst em um único portal, com uma só conta. Contrate separado ou junto — preço fixo por empresa, sem surpresa por usuário.</p>
-<a class="btn verde" href="https://app.rotterdamsolutions.com/?cadastro=1">Começar grátis no Analyst</a>
+<p class="lead">ERP, CRM, Service Desk e Analyst em um único portal, com uma só conta. Contrate separado ou junto — preço fixo por empresa, sem surpresa por usuário. <strong>Comece pelo Analyst com 7 dias grátis, sem cartão e sem cobrança automática</strong>; depois dos 7 dias, assine um plano para continuar.</p>
+<a class="btn verde" href="https://app.rotterdamsolutions.com/?cadastro=1">Testar 7 dias grátis no Analyst</a>
 <a class="btn" href="#produtos">Conhecer os produtos</a>
-<div class="faixa"><b>Analyst disponível agora</b> a partir de R$ 0 · ERP, CRM e Service Desk <b>em breve</b>, lista de espera aberta · Pacote completo a partir de <b>R$ 399/mês</b></div>
+<div class="faixa"><b>Analyst: 7 dias grátis, sem cartão</b> · ERP, CRM e Service Desk <b>em breve</b>, lista de espera aberta · Pacote completo a partir de <b>R$ 399/mês</b></div>
 </div>
 <video src="assets/hero-video.mp4" poster="assets/hero.jpg" autoplay loop muted playsinline aria-label="Vídeo institucional Rotterdam Solutions"></video>
 </div></section>
@@ -136,13 +163,14 @@ footer{background:#2D3F54;color:#dbe3ea;padding:56px 6% 34px}footer a{color:#fff
 <h2>Quatro produtos, um só lugar</h2>
 <div class="grid">
 <article class="card destaque" id="produto">
-<span class="badge">Disponível agora</span>
+<span class="badge">Disponível agora · 7 dias grátis</span>
 <h3>Rotterdam Analyst</h3>
 <p>Pergunte aos dados da sua empresa e receba gráfico, tabela e o cálculo visível. Mesmo número, toda vez.</p>
 <ul><li>Perguntas em linguagem natural sobre suas planilhas</li><li>Dashboards com indicadores vivos</li><li>Alertas e relatórios agendados</li><li>Regra fechada: o cálculo aparece na resposta</li></ul>
-<p class="preco">Grátis <small>· Plus R$ 49/mês</small></p>
+<p class="preco">7 dias grátis</p>
+<p><strong>Sem cartão e sem cobrança automática.</strong> Depois dos 7 dias, assine para continuar: Plus R$ 49/mês.</p>
 <p class="nota">Pro R$ 124 · Team R$ 499 · Business R$ 1.249/mês (promoção de fim de ano, 50% OFF)</p>
-<a class="btn verde" href="https://app.rotterdamsolutions.com/?cadastro=1">Experimente grátis</a>
+<a class="btn verde" href="https://app.rotterdamsolutions.com/?cadastro=1">Teste 7 dias grátis</a>
 </article>
 <article class="card">
 <span class="badge soon">Em breve · lista de espera</span>
@@ -183,7 +211,7 @@ footer{background:#2D3F54;color:#dbe3ea;padding:56px 6% 34px}footer a{color:#fff
 <tr><td><strong>Rotterdam ERP</strong></td><td>R$ 199/mês<br><small>até 5 usuários</small></td><td>R$ 399/mês<br><small>até 15 usuários</small></td><td>R$ 799/mês<br><small>até 40 usuários</small></td><td>Em breve</td></tr>
 <tr><td><strong>Rotterdam CRM</strong></td><td>R$ 149/mês<br><small>até 5 usuários</small></td><td>R$ 299/mês<br><small>até 15 usuários</small></td><td>R$ 599/mês<br><small>até 40 usuários</small></td><td>Em breve</td></tr>
 <tr><td><strong>Rotterdam Service Desk</strong></td><td>R$ 179/mês<br><small>até 3 agentes</small></td><td>R$ 379/mês<br><small>até 10 agentes</small></td><td>R$ 749/mês<br><small>até 25 agentes</small></td><td>Em breve</td></tr>
-<tr><td><strong>Rotterdam Analyst</strong></td><td>Grátis e Plus R$ 49/mês</td><td>Pro R$ 124/mês</td><td>Team R$ 499 · Business R$ 1.249/mês</td><td><strong>Disponível</strong></td></tr>
+<tr><td><strong>Rotterdam Analyst</strong></td><td><strong>7 dias grátis</strong>, depois Plus R$ 49/mês</td><td>Pro R$ 124/mês</td><td>Team R$ 499 · Business R$ 1.249/mês</td><td><strong>Disponível</strong></td></tr>
 </table></div>
 
 <div class="pacote">
@@ -195,16 +223,17 @@ footer{background:#2D3F54;color:#dbe3ea;padding:56px 6% 34px}footer a{color:#fff
 <div><p class="preco">R$ 799<small>/mês</small></p><p>Business</p></div>
 <div><p class="preco">R$ 1.799<small>/mês</small></p><p>Enterprise</p></div>
 </div>
-<p><small>Combinações de dois produtos têm 20% de desconto sobre a soma. Implantação dos produtos novos é orçada à parte, conforme o tamanho da operação. O Analyst pode ser contratado hoje, sozinho, a partir do plano Grátis.</small></p>
+<p><strong>Quer começar hoje? O Analyst tem 7 dias grátis, sem cartão e sem cobrança automática.</strong> Depois dos 7 dias, assine um plano para continuar.</p>
+<p><small>Combinações de dois produtos têm 20% de desconto sobre a soma. Implantação dos produtos novos é orçada à parte, conforme o tamanho da operação.</small></p>
 <a class="btn verde" href="#contato" data-interesse="Pacote completo da plataforma">Entrar na lista de espera do pacote</a>
-<a class="btn claro" href="https://app.rotterdamsolutions.com/?cadastro=1">Começar pelo Analyst grátis</a>
+<a class="btn claro" href="https://app.rotterdamsolutions.com/?cadastro=1">Testar o Analyst por 7 dias grátis</a>
 </div>
 
 <h3 style="margin-top:44px">Planos do Rotterdam Analyst</h3>
-<p>Promoção de fim de ano: 50% OFF nos planos pagos. Créditos de uso: pergunta 3, PDF 10, linha tratada 1 a cada 10 linhas. Pagamento via Mercado Pago (Pix ou cartão), cancele a qualquer momento, sem fidelidade.</p>
+<p><strong>Todo cadastro começa com 7 dias grátis, sem cartão e sem cobrança automática.</strong> Depois dos 7 dias, assine um plano para continuar. Promoção de fim de ano: 50% OFF nos planos pagos. Créditos de uso: pergunta 3, PDF 10, linha tratada 1 a cada 10 linhas. Pagamento via Mercado Pago (Pix ou cartão) só se você assinar um plano pago; cancele a qualquer momento, sem fidelidade.</p>
 <div class="grid">
-<div class="card"><h3>Grátis</h3><p class="preco">R$ 0</p><ul><li>6 créditos/dia (2 perguntas)</li><li>30 créditos de boas-vindas</li><li>1 fonte e 1 dashboard</li></ul><a class="btn verde" href="https://app.rotterdamsolutions.com/?cadastro=1">Comece grátis</a></div>
-<div class="card"><h3>Plus</h3><p class="preco">R$ 49<small>/mês</small></p><ul><li>4.000 créditos/mês</li><li>1 fonte e 3 dashboards</li><li>Anual: R$ 39/mês</li></ul><a class="btn" href="https://app.rotterdamsolutions.com/?plano=plus">Assinar o Plus</a></div>
+<div class="card destaque"><span class="badge">Comece por aqui</span><h3>7 dias grátis</h3><p class="preco">R$ 0 por 7 dias</p><ul><li>6 créditos/dia (2 perguntas)</li><li>30 créditos de boas-vindas</li><li>1 fonte e 1 dashboard</li><li><strong>Sem cartão e sem cobrança automática</strong></li><li>Após 7 dias, assine um plano para continuar</li></ul><a class="btn verde" href="https://app.rotterdamsolutions.com/?cadastro=1">Começar os 7 dias grátis</a></div>
+<div class="card"><h3>Plus</h3><p class="preco">R$ 49<small>/mês</small></p><ul><li>4.000 créditos/mês</li><li>1 fonte e 3 dashboards</li><li>Anual: R$ 39/mês</li><li><strong>Comece com 7 dias grátis</strong></li></ul><a class="btn" href="https://app.rotterdamsolutions.com/?plano=plus">Assinar o Plus</a></div>
 <div class="card destaque"><h3>Pro</h3><p class="preco">R$ 124<small>/mês</small></p><ul><li>10.000 créditos/mês</li><li>Fontes e dashboards ilimitados</li><li>Alertas e relatórios agendados</li><li>Anual: R$ 99/mês</li></ul><a class="btn" href="https://app.rotterdamsolutions.com/?plano=pro">Assinar o Pro</a></div>
 <div class="card"><h3>Team</h3><p class="preco">R$ 499<small>/mês</small></p><ul><li>40.000 créditos/mês</li><li>10 espaços de cliente</li><li>Anual: R$ 399/mês</li></ul><a class="btn" href="https://app.rotterdamsolutions.com/?plano=team">Assinar o Team</a></div>
 <div class="card"><h3>Business</h3><p class="preco">R$ 1.249<small>/mês</small></p><ul><li>100.000 créditos/mês</li><li>25 espaços de cliente</li><li>Anual: R$ 999/mês</li></ul><a class="btn" href="https://app.rotterdamsolutions.com/?plano=business">Assinar o Business</a></div>
@@ -216,7 +245,7 @@ footer{background:#2D3F54;color:#dbe3ea;padding:56px 6% 34px}footer a{color:#fff
 <p class="eyebrow">Como funciona</p>
 <h2>Comece por um produto. Cresça no mesmo portal.</h2>
 <div class="passos">
-<div class="card"><p class="num">01</p><h3>Escolha o produto</h3><p>Analyst disponível agora, com cadastro grátis e sem cartão. ERP, CRM e Service Desk com lista de espera aberta.</p></div>
+<div class="card"><p class="num">01</p><h3>Escolha o produto</h3><p>Analyst disponível agora, com teste de 7 dias grátis e sem cartão. Depois, você assina um plano se quiser continuar. ERP, CRM e Service Desk com lista de espera aberta.</p></div>
 <div class="card"><p class="num">02</p><h3>Uma conta para a empresa</h3><p>Usuários, permissões e assinaturas organizados no portal Rotterdam, com ambiente isolado para a sua empresa.</p></div>
 <div class="card"><p class="num">03</p><h3>Adicione quando precisar</h3><p>Contrate outro produto depois, separado ou no pacote, sem migrar de sistema nem reconstruir seu cadastro.</p></div>
 </div>
@@ -310,7 +339,7 @@ footer{background:#2D3F54;color:#dbe3ea;padding:56px 6% 34px}footer a{color:#fff
   </button>
   <div class="rs-bubble" id="rs-bubble" role="note" aria-label="Saudacao do EEVE">
     <video class="rs-bubble-img" src="assets/eeve-animado.mp4" poster="assets/mascote-raposa.png" autoplay loop muted playsinline></video>
-    <div><p>Oi! Conheça a plataforma Rotterdam: Analyst disponível e ERP, CRM e Service Desk em breve.</p><button class="rs-bubble-cta" id="rs-bubble-cta">Conversar com o EEVE</button></div>
+    <div><p>Oi! Teste o Rotterdam Analyst por <strong>7 dias grátis</strong>, sem cartão. ERP, CRM e Service Desk estão em breve.</p><button class="rs-bubble-cta" id="rs-bubble-cta">Conversar com o EEVE</button></div>
     <button class="rs-bubble-x" id="rs-bubble-x" aria-label="Dispensar">&times;</button>
   </div>
   <div class="rs-chat-panel" id="rs-chat-panel" role="dialog" aria-label="Chat Rotterdam Solutions">
@@ -343,8 +372,8 @@ function opts(list){var w=el("div","rs-opts");list.forEach(function(o){var b=el(
 function botSay(t){add(t,"rs-bot");S.data.log.push("Bot: "+t);}
 function botLink(label,href){var d=el("div","rs-msg rs-bot");var a=document.createElement("a");a.href=href;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;a.style.color="#0FA69D";a.style.fontWeight="700";d.appendChild(a);body.appendChild(d);body.scrollTop=body.scrollHeight;S.data.log.push("Bot: "+label+" ("+href+")");}
 function isUrgent(t){t=t.toLowerCase();return t.indexOf("falar com humano")>=0||t.indexOf("atendente")>=0||t.indexOf("humano")>=0;}
-function menuProduto(){botSay("Posso te mostrar a plataforma agora:\n1 - Testar uma pergunta do Analyst\n2 - Ver produtos e preços\n3 - Começar grátis no Analyst\n4 - Lista de espera ERP, CRM e Service Desk\n5 - Já sou cliente");opts([{label:"1 - Testar o Analyst",value:"1"},{label:"2 - Produtos e preços",value:"2"},{label:"3 - Começar grátis",value:"3"},{label:"4 - Lista de espera",value:"4"},{label:"5 - Já sou cliente",value:"5"}]);}
-function start(){S={step:"inicio",data:{origem:"Site",log:[]}};body.innerHTML="";botSay("Olá! Eu sou o EEVE, assistente da plataforma Rotterdam. O Analyst já está disponível; ERP, CRM e Service Desk estão em breve, com lista de espera aberta.");menuProduto();}
+function menuProduto(){botSay("Posso te mostrar a plataforma agora:\n1 - Testar uma pergunta do Analyst\n2 - Ver produtos e preços\n3 - Testar 7 dias grátis no Analyst\n4 - Lista de espera ERP, CRM e Service Desk\n5 - Já sou cliente");opts([{label:"1 - Testar o Analyst",value:"1"},{label:"2 - Produtos e preços",value:"2"},{label:"3 - Testar 7 dias grátis",value:"3"},{label:"4 - Lista de espera",value:"4"},{label:"5 - Já sou cliente",value:"5"}]);}
+function start(){S={step:"inicio",data:{origem:"Site",log:[]}};body.innerHTML="";botSay("Olá! Eu sou o EEVE, assistente da plataforma Rotterdam. O Analyst já está disponível com 7 dias grátis, sem cartão e sem cobrança automática; ERP, CRM e Service Desk estão em breve, com lista de espera aberta.");menuProduto();}
 function finish(urgent){
   var d=S.data;
   d.tipo=d.tipo||"Não identificado";
@@ -383,18 +412,18 @@ function send(raw,fromBtn){
   var d=S.data;
   switch(S.step){
     case "inicio":
-      if(t==="1"){d.tipo="Novo lead";d.necessidade="Rotterdam Analyst";botSay("Demonstração com dados fictícios de uma loja:\nPergunta: qual foi o faturamento do último mês?\nResposta: R$ 76.879,80, +34,3% contra o mês anterior. Margem de 42,0% e ticket médio de R$ 302,68.\nComo foi calculado: soma das vendas válidas do mês, preço divergente corrigido para o preço modal e linhas inválidas sinalizadas fora dos totais.\nCom os seus dados, a regra é definida uma vez e o número sai igual toda vez.");S.step="pos_demo";botSay("Quer começar grátis com os seus dados ou ver os planos?\n1 - Começar grátis\n2 - Ver planos e preços\n3 - Falar com a equipe");opts([{label:"1 - Começar grátis",value:"1"},{label:"2 - Planos e preços",value:"2"},{label:"3 - Falar com a equipe",value:"3"}]);}
-      else if(t==="2"){d.tipo="Novo lead";d.necessidade="Produtos e preços da plataforma";botSay("Promoção de fim de ano: 50% OFF nos planos do Rotterdam Analyst (por créditos: pergunta 3, PDF 10, linha tratada 1 a cada 10 linhas):\nGrátis R$ 0 — 6 créditos/dia, 30 de boas-vindas, 1 fonte, 1 dashboard\nPlus de R$ 99 por R$ 49/mês — 4.000 créditos\nPro de R$ 249 por R$ 124/mês — 10.000 créditos, alertas e relatórios agendados\nTeam de R$ 999 por R$ 499/mês — 40.000 créditos, 10 espaços de cliente\nBusiness de R$ 2.499 por R$ 1.249/mês — 100.000 créditos, 25 espaços\nPagamento via Mercado Pago (Pix ou cartão), cancele a qualquer momento.\n\nEm breve, lista de espera aberta:\nERP a partir de R$ 199/mês · CRM a partir de R$ 149/mês · Service Desk a partir de R$ 179/mês\nPacote completo + Analyst a partir de R$ 399/mês (preço fixo por empresa). Sem cobrança antes do lançamento.");botLink("Ver produtos e preços →","https://rotterdamsolutions.com/#planos");S.step="pos_demo";botSay("Quer começar grátis ou falar com a equipe?\n1 - Começar grátis\n2 - Ver planos e preços\n3 - Falar com a equipe");opts([{label:"1 - Começar grátis",value:"1"},{label:"2 - Planos e preços",value:"2"},{label:"3 - Falar com a equipe",value:"3"}]);}
-      else if(t==="3"){d.tipo="Novo lead";S.step="l_nome";botSay("Ótimo! O cadastro grátis é rápido e sem cartão:");botLink("Criar conta grátis →","https://app.rotterdamsolutions.com/?cadastro=1");botSay("Prefere falar com a equipe?");botLink("WhatsApp (11) 93924-6289 →","https://wa.me/5511939246289?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20Rotterdam%20Analyst");botSay("Ou registro seu contato aqui e a equipe te chama. Qual é o seu nome?");}
+      if(t==="1"){d.tipo="Novo lead";d.necessidade="Rotterdam Analyst";botSay("Demonstração com dados fictícios de uma loja:\nPergunta: qual foi o faturamento do último mês?\nResposta: R$ 76.879,80, +34,3% contra o mês anterior. Margem de 42,0% e ticket médio de R$ 302,68.\nComo foi calculado: soma das vendas válidas do mês, preço divergente corrigido para o preço modal e linhas inválidas sinalizadas fora dos totais.\nCom os seus dados, a regra é definida uma vez e o número sai igual toda vez.");S.step="pos_demo";botSay("Quer testar 7 dias grátis com os seus dados ou ver os planos?\n1 - Testar 7 dias grátis\n2 - Ver planos e preços\n3 - Falar com a equipe");opts([{label:"1 - Testar 7 dias grátis",value:"1"},{label:"2 - Planos e preços",value:"2"},{label:"3 - Falar com a equipe",value:"3"}]);}
+      else if(t==="2"){d.tipo="Novo lead";d.necessidade="Produtos e preços da plataforma";botSay("Promoção de fim de ano: 50% OFF nos planos do Rotterdam Analyst (por créditos: pergunta 3, PDF 10, linha tratada 1 a cada 10 linhas):\nTeste grátis por 7 dias, R$ 0 e sem cartão — 6 créditos/dia, 30 de boas-vindas, 1 fonte, 1 dashboard. Depois do teste, assine um plano para continuar; nenhuma cobrança automática.\nPlus de R$ 99 por R$ 49/mês — 4.000 créditos\nPro de R$ 249 por R$ 124/mês — 10.000 créditos, alertas e relatórios agendados\nTeam de R$ 999 por R$ 499/mês — 40.000 créditos, 10 espaços de cliente\nBusiness de R$ 2.499 por R$ 1.249/mês — 100.000 créditos, 25 espaços\nPagamento via Mercado Pago (Pix ou cartão) só se você assinar, cancele a qualquer momento.\n\nEm breve, lista de espera aberta:\nERP a partir de R$ 199/mês · CRM a partir de R$ 149/mês · Service Desk a partir de R$ 179/mês\nPacote completo + Analyst a partir de R$ 399/mês (preço fixo por empresa). Sem cobrança antes do lançamento.");botLink("Ver produtos e preços →","https://rotterdamsolutions.com/#planos");S.step="pos_demo";botSay("Quer testar 7 dias grátis ou falar com a equipe?\n1 - Testar 7 dias grátis\n2 - Ver planos e preços\n3 - Falar com a equipe");opts([{label:"1 - Testar 7 dias grátis",value:"1"},{label:"2 - Planos e preços",value:"2"},{label:"3 - Falar com a equipe",value:"3"}]);}
+      else if(t==="3"){d.tipo="Novo lead";S.step="l_nome";botSay("Ótimo! São 7 dias grátis, sem cartão e sem cobrança automática. O cadastro é rápido:");botLink("Criar conta e testar 7 dias grátis →","https://app.rotterdamsolutions.com/?cadastro=1");botSay("Prefere falar com a equipe?");botLink("WhatsApp (11) 93924-6289 →","https://wa.me/5511939246289?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20Rotterdam%20Analyst");botSay("Ou registro seu contato aqui e a equipe te chama. Qual é o seu nome?");}
       else if(t==="4"){d.tipo="Novo lead";S.step="l_nome";botSay("ERP, CRM e Service Desk estão em breve — sem cobrança antes de estarem prontos e sem data prometida. Registro seu contato na lista de espera e a equipe avisa no lançamento. Qual é o seu nome?");}
       else if(t==="5"){d.tipo="Cliente atual";S.step="c_empresa";botSay("Qual é o nome da sua empresa?");}
       else{botSay("Pode escolher uma das opções? 1, 2, 3, 4 ou 5");menuProduto();}
       break;
     case "pos_demo":
-      if(t==="1"){S.step="l_nome";botSay("Perfeito! Crie sua conta grátis, sem cartão:");botLink("Criar conta grátis →","https://app.rotterdamsolutions.com/?cadastro=1");botSay("Se preferir, registro aqui e a equipe retorna. Qual é o seu nome?");}
+      if(t==="1"){S.step="l_nome";botSay("Perfeito! Crie sua conta e teste por 7 dias grátis, sem cartão e sem cobrança automática:");botLink("Criar conta e testar 7 dias grátis →","https://app.rotterdamsolutions.com/?cadastro=1");botSay("Se preferir, registro aqui e a equipe retorna. Qual é o seu nome?");}
       else if(t==="3"){S.step="l_nome";botSay("Claro! Fale direto com a equipe no WhatsApp:");botLink("WhatsApp (11) 93924-6289 →","https://wa.me/5511939246289?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20Rotterdam%20Analyst");botSay("Ou registro seu contato aqui e retornamos em até 1 dia útil. Qual é o seu nome?");}
       else if(t==="2"){S.step="inicio";send("2",true);}
-      else{botSay("Pode escolher 1, 2 ou 3?");opts([{label:"1 - Começar grátis",value:"1"},{label:"2 - Planos e preços",value:"2"},{label:"3 - Falar com a equipe",value:"3"}]);}
+      else{botSay("Pode escolher 1, 2 ou 3?");opts([{label:"1 - Testar 7 dias grátis",value:"1"},{label:"2 - Planos e preços",value:"2"},{label:"3 - Falar com a equipe",value:"3"}]);}
       break;
     case "l_nome":d.nome=t;S.step="l_empresa";botSay("Qual é o nome da sua empresa?");break;
     case "l_empresa":d.empresa=t;S.step="l_ramo";botSay("Qual é o ramo ou a atividade da empresa? (ex.: comércio, indústria, serviços, saúde, tecnologia…)");break;
@@ -453,7 +482,7 @@ input.addEventListener("keydown",function(e){if(e.key==="Enter")send();});
 <script>
 (function(){
 var LEGAL={
-termos:{t:"Termos de Uso",b:"<p><strong>1. Aceitação:</strong> ao acessar rotterdamsolutions.com e usar a plataforma Rotterdam, você concorda com estes Termos.</p><p><strong>2. Produtos:</strong> a plataforma reúne Rotterdam Analyst (disponível) e Rotterdam ERP, CRM e Service Desk (em desenvolvimento, com lista de espera). Produtos em lista de espera não são cobrados antes do lançamento e não têm data de lançamento garantida.</p><p><strong>3. Cadastro:</strong> o cadastro exige nome, empresa, e-mail, telefone e CPF ou CNPJ único e inalterável, para garantir um benefício gratuito por cliente. Você é responsável por manter sua senha em sigilo.</p><p><strong>4. Assinatura e créditos:</strong> o Analyst funciona por planos (Grátis, Plus, Pro, Team e Business) com créditos de uso. Pagamentos são processados pelo Mercado Pago. O cancelamento pode ser feito a qualquer momento, sem fidelidade, com efeito ao fim do ciclo já pago.</p><p><strong>5. Dados do cliente:</strong> os dados permanecem de propriedade do cliente, inclusive as planilhas enviadas ao Analyst, usadas só para as análises da própria conta.</p><p><strong>6. Uso aceitável:</strong> é vedado uso para spam, engenharia reversa, acesso indevido a contas de terceiros ou violação de direitos.</p><p><strong>7. Propriedade intelectual:</strong> marca, textos e software da plataforma são da Rotterdam Solutions (CNPJ 40.856.140/0001-80) ou licenciados. Componentes de código aberto mantêm suas respectivas licenças.</p><p><strong>8. Limitação:</strong> informações do site são de caráter geral. Recursos marcados como em breve ainda não fazem parte do serviço contratado.</p><p><strong>9. Alterações:</strong> estes termos podem ser atualizados, com vigência após a publicação nesta página.</p>"},
+termos:{t:"Termos de Uso",b:"<p><strong>1. Aceitação:</strong> ao acessar rotterdamsolutions.com e usar a plataforma Rotterdam, você concorda com estes Termos.</p><p><strong>2. Produtos:</strong> a plataforma reúne Rotterdam Analyst (disponível) e Rotterdam ERP, CRM e Service Desk (em desenvolvimento, com lista de espera). Produtos em lista de espera não são cobrados antes do lançamento e não têm data de lançamento garantida.</p><p><strong>3. Cadastro:</strong> o cadastro exige nome, empresa, e-mail, telefone e CPF ou CNPJ único e inalterável, para garantir um teste gratuito de 7 dias por cliente. Você é responsável por manter sua senha em sigilo.</p><p><strong>4. Assinatura e créditos:</strong> o Analyst oferece teste gratuito de 7 dias a partir do cadastro, sem cartão e sem cobrança automática; ao fim do teste, o acesso pausa até a assinatura de um plano pago (Plus, Pro, Team ou Business), com créditos de uso. Pagamentos são processados pelo Mercado Pago e a liberação do plano ocorre após a confirmação do pagamento. O cancelamento pode ser feito a qualquer momento, sem fidelidade, com efeito ao fim do ciclo já pago.</p><p><strong>5. Dados do cliente:</strong> os dados permanecem de propriedade do cliente, inclusive as planilhas enviadas ao Analyst, usadas só para as análises da própria conta.</p><p><strong>6. Uso aceitável:</strong> é vedado uso para spam, engenharia reversa, acesso indevido a contas de terceiros ou violação de direitos.</p><p><strong>7. Propriedade intelectual:</strong> marca, textos e software da plataforma são da Rotterdam Solutions (CNPJ 40.856.140/0001-80) ou licenciados. Componentes de código aberto mantêm suas respectivas licenças.</p><p><strong>8. Limitação:</strong> informações do site são de caráter geral. Recursos marcados como em breve ainda não fazem parte do serviço contratado.</p><p><strong>9. Alterações:</strong> estes termos podem ser atualizados, com vigência após a publicação nesta página.</p>"},
 privacidade:{t:"Política de Privacidade",b:"<p><strong>Controladora:</strong> Rotterdam Solutions, CNPJ 40.856.140/0001-80, São Paulo - SP. E-mail: rotterdamsolutions@outlook.com</p><p><strong>Dados coletados:</strong> no formulário de contato e no chat EEVE: nome, empresa, e-mail, telefone/WhatsApp, interesse e mensagem. No cadastro do Analyst: nome, empresa, e-mail, telefone e CPF ou CNPJ (guardado de forma protegida, exibido apenas mascarado).</p><p><strong>Finalidade:</strong> responder solicitações, gerenciar a lista de espera, operar a conta e a assinatura e cumprir obrigações legais.</p><p><strong>Compartilhamento:</strong> apenas com prestadores necessários à operação (hospedagem, e-mail e processamento de pagamentos), sem venda de dados pessoais.</p><p><strong>Retenção:</strong> pelo tempo necessário às finalidades acima ou conforme exigência legal.</p><p><strong>Direitos do titular:</strong> confirmação, acesso, correção, anonimização, exclusão, portabilidade e revogação do consentimento, pelo e-mail rotterdamsolutions@outlook.com.</p>"},
 lgpd:{t:"LGPD",b:"<p><strong>Encarregado (DPO):</strong> Rotterdam Solutions — rotterdamsolutions@outlook.com</p><p><strong>Base legal:</strong> procedimentos preliminares a contrato e legítimo interesse B2B (Art. 7º, V e IX, da LGPD), além do consentimento quando solicitado.</p><p><strong>Dados sensíveis:</strong> não coletamos dados sensíveis por este site.</p><p><strong>Segurança:</strong> medidas técnicas e administrativas para proteger os dados, com acesso restrito e ambiente isolado por empresa cliente.</p>"},
 cookies:{t:"Cookies",b:"<p>Este site usa armazenamento local apenas para funcionamento do chat EEVE e preferências de navegação. Não usamos cookies de publicidade de terceiros nesta página.</p>"}
@@ -489,6 +518,57 @@ fetch("https://formsubmit.co/84e7b139dbc6d963262f51fe2d09b80e",{method:"POST",bo
 .catch(function(){erro.textContent="Não foi possível enviar agora. Tente pelo WhatsApp (11) 93924-6289.";})
 .finally(function(){btn.disabled=false;btn.textContent="Enviar";});
 });
+})();
+</script>
+
+<script>
+(function(){
+  // Intercepta qualquer ida ao app (planos, teste grátis, área do cliente,
+  // links da EEVE): mostra a tela Rotterdam com logo animado, acorda app e
+  // API por trás e só redireciona quando responderem — sem tela do Render.
+  var API_HEALTH="https://rotterdam-analyst-api.onrender.com/health";
+  var overlay=document.getElementById("rs-preparando");
+  var titulo=document.getElementById("rs-preparando-titulo");
+  var sub=document.getElementById("rs-preparando-sub");
+  var indo=false;
+  function ping(url){
+    return new Promise(function(resolve){
+      var ctrl=("AbortController" in window)?new AbortController():null;
+      var timer=setTimeout(function(){if(ctrl)ctrl.abort();resolve(false);},10000);
+      fetch(url,{cache:"no-store",signal:ctrl?ctrl.signal:undefined})
+        .then(function(r){clearTimeout(timer);resolve(r.ok);})
+        .catch(function(){clearTimeout(timer);resolve(false);});
+    });
+  }
+  function espera(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  function ir(destino){
+    if(indo)return;indo=true;
+    var u;
+    try{u=new URL(destino);}catch(e){location.href=destino;return;}
+    if(u.searchParams.get("plano"))titulo.textContent="Preparando seu plano...";
+    else if(u.searchParams.get("cadastro"))titulo.textContent="Preparando seu teste grátis...";
+    else titulo.textContent="Preparando seu acesso...";
+    overlay.classList.add("aberto");
+    document.body.style.overflow="hidden";
+    var inicio=Date.now(), limite=90000;
+    (function tentar(){
+      Promise.all([ping(API_HEALTH),ping(u.origin+"/")]).then(function(r){
+        var decorrido=Date.now()-inicio;
+        if((r[0]&&r[1]&&decorrido>=900)||decorrido>=limite){
+          location.href=destino;return;
+        }
+        if(decorrido>20000)sub.textContent="Quase lá — a primeira abertura do dia leva um pouquinho mais.";
+        espera(2000).then(tentar);
+      });
+    })();
+  }
+  document.addEventListener("click",function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest?e.target.closest('a[href*="app.rotterdamsolutions.com"]'):null;
+    if(!a)return;
+    e.preventDefault();
+    ir(a.href);
+  },true);
 })();
 </script>
 </body>
